@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rvbt"
+version = "0.1.0"
+description = "Relative-value backtest engine for UK rates: gilt vs SONIA OIS spreads and gilt curve trades"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "pandas",
+    "openpyxl",
+    "matplotlib",
+    "requests",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+intraday = ["databento", "pyarrow"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
